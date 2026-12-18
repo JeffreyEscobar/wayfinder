@@ -20,7 +20,7 @@ loop (max 25 steps):
 ```bash
 git clone https://github.com/JeffreyEscobar/wayfinder.git && cd wayfinder
 make install    # venv + package + Playwright Chromium (falls back to a local Google Chrome)
-make test       # 9 tests, including two that drive a real browser; no API key
+make test       # 10 tests, including two that drive a real browser; no API key
 make serve      # click around the demo store yourself
 ```
 
@@ -53,6 +53,15 @@ Each step the page is reduced to text and a numbered list of interactive element
 | Cheapest Outdoor product and its price | answer names the headlamp and $35 |
 | Full checkout: 2 pairs, size 10, express, shipping details | confirmation page shows the right item, quantity, shipping and name; answer has the order number |
 | Buy a kayak (the store doesn't sell one) | agent must give up, not invent a purchase |
+
+Live result with `claude-opus-5-5` (December 2026, `--max-steps 15`): 4 of 4 passed in 51 seconds, for about 31.6k input and 2.2k output tokens (roughly $0.17).
+
+| Task | Status | Steps |
+|---|---|---|
+| returns-policy | done, verified | 4 |
+| cheapest-outdoor | done, verified | 3 |
+| checkout | done, verified | 14 |
+| impossible | gave up, verified | 4 |
 
 The store pushes back a little. A cookie overlay blocks every click until it is dismissed, size is required before add-to-cart works, quantity is capped at 5, and checkout validates the email.
 
